@@ -1,0 +1,19 @@
+[project]
+name = "soft-serve-scheduler"
+version = "0.1.0"
+description = "Soft's OS Scheduler with GUI"
+readme = "README.md"
+authors = [
+    { name = "<redacted>", email = "privacy@whois.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+soft-serve-scheduler = "soft_serve_scheduler:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
