@@ -1,30 +1,31 @@
 from collections import deque
 
-from soft_serve_scheduler.simulation import (
-    Process,
-    ALGORITHM_STEP_DONE,
-    ALGORITHM_STEP_NEXT_PROCESS,
-    ALGORITHM_STEP_TICK
-)
+from soft_serve_scheduler.simulation import (Process, ALGORITHM_STEP_DONE,
+                                             ALGORITHM_STEP_NEXT_PROCESS,
+                                             ALGORITHM_STEP_TICK)
 
 
-def first_come_first_serve(current_time: int, state: dict, processes: list[Process]) -> int:
+def first_come_first_serve(current_time: int, state: dict,
+                           processes: list[Process]) -> int:
     """Implementation of First Come, First Serve algorithm"""
     if len(state) == 0:
         state["current_process"] = -1
         state["queue"] = deque()
 
     # gather any processes that are within the current time
-    push = [(idx, process) for idx, process in enumerate(processes) if process["arrival"] == current_time and process["burst"] >= 0]
+    push = [(idx, process) for idx, process in enumerate(processes)
+            if process["arrival"] == current_time and process["burst"] >= 0]
 
     # if there's nothing to push to the queue, pop from the queue and to do, we can terminate the loop
-    if len(push) == 0 and len(state["queue"]) == 0 and state["current_process"] == -1:
+    if len(push) == 0 and len(
+            state["queue"]) == 0 and state["current_process"] == -1:
         return ALGORITHM_STEP_DONE
 
     # push it to the queue
     if len(push) > 0:
         # TODO: handle duplicated arrival times
-        assert len(push) == 1 # there should no processes arrive at the same time (as of now)
+        # there should no processes arrive at the same time (as of now)
+        assert len(push) == 1
 
         #print(f"[{current_time}] pushed process {push[0]} to the queue")
         state["queue"].append(push[0])
