@@ -5,9 +5,11 @@ from soft_serve_scheduler.simulation import (Process, ALGORITHM_STEP_DONE,
                                              ALGORITHM_STEP_TICK)
 
 
+# state: { current_process: uint, queue: deque }
 def first_come_first_serve(current_time: int, state: dict,
                            processes: list[Process]) -> int:
     """Implementation of First Come, First Serve algorithm"""
+    # print(f"[{current_time}] fcfs loop iteration started")
     if len(state) == 0:
         state["current_process"] = -1
         state["queue"] = deque()
@@ -19,6 +21,7 @@ def first_come_first_serve(current_time: int, state: dict,
     # if there's nothing to push to the queue, pop from the queue and to do, we can terminate the loop
     if len(push) == 0 and len(
             state["queue"]) == 0 and state["current_process"] == -1:
+        # print(f"[{current_time}] got done nothing to push nor run, algorithm terminated")
         return ALGORITHM_STEP_DONE
 
     # push it to the queue

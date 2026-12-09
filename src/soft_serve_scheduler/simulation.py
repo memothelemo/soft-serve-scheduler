@@ -45,6 +45,11 @@ def run_simulation(processes: list[Process], algorithm: Algorithm) -> list[Proce
     # calculating turnarounds and waiting times because it is easy to compute
     # unlike completion huhuhuhu
     for idx, process in enumerate(processes):
+        # normalize the completion field if it does not exist
+        if not "completion" in computed_processes[idx]:
+            print(f"[process {idx}] there's wrong with the algorithm, returning completion to 0")
+            computed_processes[idx]["completion"] = 0
+
         arrival = process["arrival"]
         burst = process["burst"]
         completion = computed_processes[idx]["completion"]

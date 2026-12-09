@@ -1,6 +1,6 @@
 import pandas as pd
 
-from soft_serve_scheduler.algorithms import first_come_first_serve
+from soft_serve_scheduler.algorithms import sjf_non_preemptive, sjf_preemptive
 from soft_serve_scheduler.simulation import run_simulation, Process
 
 
@@ -12,19 +12,19 @@ def main() -> None:
         # burst -> burst time
         {
             "arrival": 0,
-            "burst": 10
+            "burst": 8,
         },
         {
-            "arrival": 4,
-            "burst": 20
+            "arrival": 1,
+            "burst": 4,
         },
         {
-            "arrival": 5,
-            "burst": 10
+            "arrival": 2,
+            "burst": 9,
         },
         {
-            "arrival": 8,
-            "burst": 10
+            "arrival": 3,
+            "burst": 5,
         },
     ]
 
@@ -51,4 +51,5 @@ def main() -> None:
         # puts "Processes" in the top-left corner, on the same row as the column names
         return df.rename_axis(columns="Processes")
 
-    print(into_results_df(run_simulation(PROCESSES, first_come_first_serve)))
+    print(into_results_df(run_simulation(PROCESSES, sjf_non_preemptive)))
+    print(into_results_df(run_simulation(PROCESSES, sjf_preemptive)))
