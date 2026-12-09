@@ -42,15 +42,21 @@ def first_come_first_serve(current_time: int, state: dict,
         idx = state["current_process"]
         process = processes[idx]
 
+        # we like to keep the original value of `burst` field, `_burst` is
+        # for calculation purposes.
+        process["_burst"] = process["burst"]
+
     # fun stuff begins!
-    if process["burst"] > 0:
-        process["burst"] = process["burst"] - 1
+    if process["_burst"] > 0:
+        process["_burst"] = process["_burst"] - 1
         # print(f"[{current_time}] process {idx} not done")
         return ALGORITHM_STEP_TICK
 
     # stop the current process and pop pending processes immediately
     process["completion"] = current_time
+    process["turn_around"] = current_time - process["arrival"]
+    process["waiting"] = process["burst"]
     state["current_process"] = -1
-    # print(f"[{current_time}] process {idx} done")
 
+    # print(f"[{current_time}] process {idx} done")
     return ALGORITHM_STEP_NEXT_PROCESS
