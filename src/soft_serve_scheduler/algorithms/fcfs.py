@@ -1,8 +1,7 @@
 from collections import deque
 
-from soft_serve_scheduler.simulation import (Process, ALGORITHM_STEP_DONE,
-                                             ALGORITHM_STEP_NEXT_PROCESS,
-                                             ALGORITHM_STEP_TICK)
+from ..simulation import (Process, ALGORITHM_STEP_DONE,
+                          ALGORITHM_STEP_NEXT_PROCESS, ALGORITHM_STEP_TICK)
 
 
 # state: { current_process: uint, queue: deque }

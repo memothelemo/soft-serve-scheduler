@@ -1,6 +1,5 @@
-from soft_serve_scheduler.simulation import (Process, ALGORITHM_STEP_DONE,
-                                             ALGORITHM_STEP_NEXT_PROCESS,
-                                             ALGORITHM_STEP_TICK)
+from ..simulation import (Process, ALGORITHM_STEP_DONE,
+                          ALGORITHM_STEP_NEXT_PROCESS, ALGORITHM_STEP_TICK)
 
 
 def sjf_preemptive(current_time: int, state: dict,
@@ -48,8 +47,8 @@ def _sjf_inner(current_time: int, state: dict, processes: list[Process],
         # pick the shortest remaining time. when tied, it will choose who goes first
         # (`_burst` only exists once a process has started running)
         idx = min(ready,
-                  key=lambda i: (processes[i].get("_burst", processes[i]["burst"]),
-                                 processes[i]["arrival"]))
+                  key=lambda i: (processes[i].get("_burst", processes[i][
+                      "burst"]), processes[i]["arrival"]))
 
         # if idx != state["current_process"]:
         #     print(f"[{current_time}] switched to process {idx} "

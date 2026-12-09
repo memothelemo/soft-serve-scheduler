@@ -1,7 +1,7 @@
 import pandas as pd
 
-from soft_serve_scheduler.algorithms import sjf_non_preemptive, sjf_preemptive
-from soft_serve_scheduler.simulation import run_simulation, Process
+from .algorithms import sjf_non_preemptive, sjf_preemptive
+from .simulation import run_simulation, Process
 
 
 def main() -> None:
