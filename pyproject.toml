@@ -18,3 +18,7 @@ soft-serve-scheduler = "soft_serve_scheduler:main"
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.yapf]
+based_on_style = "pep8"
+blank_line_before_nested_class_or_def = false

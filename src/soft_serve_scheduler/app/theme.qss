@@ -1,0 +1,76 @@
+/*
+Placeholder variables like $text are filled in from COLORS in theme.py.
+To use these variables, prefix it with $$ for a literal dollar sign.
+*/
+
+QWidget {
+    font-family: "Roboto";
+    font-size: 13px;
+    color: $text;
+}
+
+QMainWindow, QDialog {
+    background: $window;
+}
+
+QFrame#card {
+    background: $card;
+    border-radius: 6px;
+}
+
+QLabel#cardTitle {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QPushButton {
+    background: $accent;
+    color: $accent_text;
+    border: none;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background: $accent_hover;
+}
+
+QPushButton:pressed {
+    background: $accent_pressed;
+}
+
+QPushButton:disabled {
+    background: $card_inner;
+    color: $disabled_text;
+}
+
+QComboBox:disabled {
+    color: $disabled_text;
+}
+
+QTableWidget {
+    background: $card;
+    alternate-background-color: $card_inner;
+    border: none;
+    outline: none;
+}
+
+/* styling cells here replaces the native per-cell rounded selection,
+   so a selected row reads as one continuous bar */
+QTableWidget::item {
+    border: none;
+    padding: 0 4px;
+}
+
+QTableWidget::item:selected {
+    background: $highlight;
+    color: white;
+}
+
+QHeaderView::section {
+    background: $card;
+    border: none;
+    padding: 4px;
+    font-weight: bold;
+}
