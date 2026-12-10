@@ -54,7 +54,7 @@ def first_come_first_serve(current_time: int, state: dict,
     # stop the current process and pop pending processes immediately
     process["completion"] = current_time
     process["turn_around"] = current_time - process["arrival"]
-    process["waiting"] = process["burst"]
+    process["waiting"] = process["turn_around"] - process["burst"]
     state["current_process"] = -1
 
     # print(f"[{current_time}] process {idx} done")
