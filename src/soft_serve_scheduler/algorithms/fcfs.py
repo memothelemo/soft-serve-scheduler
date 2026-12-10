@@ -37,13 +37,13 @@ def first_come_first_serve(current_time: int, state: dict,
         idx, process = state["queue"].popleft()
         #print(f"[{current_time}] pop'ed process {idx} out of the queue")
         state["current_process"] = idx
-    else:
-        idx = state["current_process"]
-        process = processes[idx]
 
         # we like to keep the original value of `burst` field, `_burst` is
         # for calculation purposes.
         process["_burst"] = process["burst"]
+    else:
+        idx = state["current_process"]
+        process = processes[idx]
 
     # fun stuff begins!
     if process["_burst"] > 0:
